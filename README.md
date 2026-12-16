@@ -1,6 +1,28 @@
-# 贝瑞基因 D3V 策略 · 每日信号自动更新
+# 贝瑞基因（000710）· V9.2 仓位研究与 D3V 每日信号
 
-针对 A 股贝瑞基因（000710）的 D3V 趋势策略：每个交易日收盘后增量更新数据、计算信号，并通过 GitHub Actions 自动推送到本仓库。
+**2026-12-16 检查发现每日信号已过期。** [运行日志](data/daily_signal.log)显示 AKShare 接口更名后，个股、上证、深成指和创业板指更新失败，沿用了旧数据。[最近信号](data/last_signal.json) 的 `as_of` 停在 2026-11-13。工作流成功或日志显示 7/7 均不能证明行情已更新。使用前请核对交易日期。
+
+## V9.2 仓位研究
+
+主线已包含 [V9.2 回测入口](code/position_management_experiment.py)。[每日工作流](.github/workflows/daily.yml) 仍运行 [D3V](code/daily_signal.py)，收盘后生成信号，未接入 V9.2。
+
+- 上证 MA25、基因测序 MA50 均使用上一交易日数据。个股使用截至 14:55 的五分钟线，结合 MA5、MA20 和 ATR 调整目标仓位。
+- 上涨减仓触发后，基础减仓幅度为 42.5 个百分点。量比超过 2 时，减仓幅度为 `max(0.30, 0.425 × √(2 / 量比))`，最多减至空仓。
+- 默认窗口实际覆盖 2022-01-04 至 2026-12-14，共 1198 个交易日。原脚本累计收益 +392.79%，最大回撤 -3.45%，2026 年 +22.80%，调仓 89 次。2026 年已参与多轮比较，独立验证价值有限。
+
+**成交与时序限制**　原脚本按 14:55 信号价同时成交，未计入下单延迟。复权比例引用当日收盘数据，本次样本比例均为 1，盘中部署前须改用当时可得的复权因子。20 天分钟线末价与日线收盘价不一致。历史表现不代表未来。
+
+### 复现默认回测
+
+安装 requirements.txt 中的依赖。行情接口读取 `~/Library/Application Support/hithink-finance/credentials.env` 中的 `HITHINK_FINANCE_API_KEY`。另需准备贝瑞基因前复权五分钟 CSV，覆盖 2021 年初至窗口末日，包含 date、time、open、high、low、close、volume、amount，time 示例为 `20260105145500000`。凭据和分钟缓存均不随仓库分发。
+
+```bash
+python3 code/position_management_experiment.py \
+  --minute-cache /tmp/brjy_5m_qfq_2020.csv \
+  --out "$(mktemp -d)/v92.json"
+```
+
+查看输出 JSON 的 `selected_candidate`、`latest.selected_position_pct` 和 `latest.selected_risk_cap_pct`。后两项分别为窗口末日目标仓位和上限。脚本固定校验默认窗口的 V6 基线，更换日期可能触发校验失败。
 
 > ⚠️ 本项目仅供技术研究与学习，**不构成任何投资建议**；策略历史表现不代表未来收益，实盘前请自行评估风险。
 
@@ -9,7 +31,7 @@
 ```
 .
 ├── code/                         # 全部 Python 代码
-│   ├── daily_signal.py           # 每日信号主脚本：增量更新 6 标的数据 + 计算 D3V 信号
+│   ├── daily_signal.py           # 每日信号主脚本：增量更新 7 标的数据 + 计算 D3V 信号
 │   ├── download_data.py          # 全量历史日线下载（东财优先，新浪回退，前复权）
 │   ├── analyze.py                # 技术指标分析：MA/RSI/MACD/ATR/量能/VWAP 等
 │   ├── backtest.py               # 单策略回测（信号当日收盘计算、次日生效）
