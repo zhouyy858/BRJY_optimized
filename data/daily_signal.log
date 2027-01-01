@@ -1787,3 +1787,19 @@
 [2026-12-31 17:25:55] [ok] 医疗ETF 更新自东财源，共1832行，最新 2026-12-31
 [2026-12-31 17:26:02] [ok] 基因测序板块 更新自东财源，共2916行，最新 2026-12-31
 [2026-12-31 17:26:02] 数据更新完成: 7/7 成功
+[2027-01-01 17:38:19] [warn] 贝瑞基因 东财 连续3次失败: stock_zh_a_hist 已在 1.20.46 更名为 stock_zh_a_hist_em，请改用 ak.stock_zh_a_hist_em；参数与返回的列也可能有调整，用 ak.interface_info("stock_zh_a_hist_em") 查看。完整对照见 https://akshare.akfamily.xyz/changelog.html#changelog-rename
+[2027-01-01 17:38:25] [warn] 贝瑞基因 新浪 连续3次失败: stock_zh_a_daily 已在 1.20.46 更名为 stock_zh_a_hist_sina，请改用 ak.stock_zh_a_hist_sina；参数与返回的列也可能有调整，用 ak.interface_info("stock_zh_a_hist_sina") 查看。完整对照见 https://akshare.akfamily.xyz/changelog.html#changelog-rename
+[2027-01-01 17:38:25] [warn] 贝瑞基因 本次未更新，沿用旧数据
+[2027-01-01 17:38:31] [warn] 上证指数 东财 连续3次失败: index_zh_a_hist 已在 1.20.44 更名为 index_zh_hist_em，请改用 ak.index_zh_hist_em；参数与返回的列也可能有调整，用 ak.interface_info("index_zh_hist_em") 查看。完整对照见 https://akshare.akfamily.xyz/changelog.html#changelog-rename
+[2027-01-01 17:38:37] [warn] 上证指数 新浪 连续3次失败: stock_zh_index_daily 已在 1.20.44 更名为 index_zh_daily_sina，请改用 ak.index_zh_daily_sina；参数与返回的列也可能有调整，用 ak.interface_info("index_zh_daily_sina") 查看。完整对照见 https://akshare.akfamily.xyz/changelog.html#changelog-rename
+[2027-01-01 17:38:37] [warn] 上证指数 本次未更新，沿用旧数据
+[2027-01-01 17:38:43] [warn] 深证成指 东财 连续3次失败: index_zh_a_hist 已在 1.20.44 更名为 index_zh_hist_em，请改用 ak.index_zh_hist_em；参数与返回的列也可能有调整，用 ak.interface_info("index_zh_hist_em") 查看。完整对照见 https://akshare.akfamily.xyz/changelog.html#changelog-rename
+[2027-01-01 17:38:49] [warn] 深证成指 新浪 连续3次失败: stock_zh_index_daily 已在 1.20.44 更名为 index_zh_daily_sina，请改用 ak.index_zh_daily_sina；参数与返回的列也可能有调整，用 ak.interface_info("index_zh_daily_sina") 查看。完整对照见 https://akshare.akfamily.xyz/changelog.html#changelog-rename
+[2027-01-01 17:38:49] [warn] 深证成指 本次未更新，沿用旧数据
+[2027-01-01 17:38:55] [warn] 创业板指 东财 连续3次失败: index_zh_a_hist 已在 1.20.44 更名为 index_zh_hist_em，请改用 ak.index_zh_hist_em；参数与返回的列也可能有调整，用 ak.interface_info("index_zh_hist_em") 查看。完整对照见 https://akshare.akfamily.xyz/changelog.html#changelog-rename
+[2027-01-01 17:39:01] [warn] 创业板指 新浪 连续3次失败: stock_zh_index_daily 已在 1.20.44 更名为 index_zh_daily_sina，请改用 ak.index_zh_daily_sina；参数与返回的列也可能有调整，用 ak.interface_info("index_zh_daily_sina") 查看。完整对照见 https://akshare.akfamily.xyz/changelog.html#changelog-rename
+[2027-01-01 17:39:01] [warn] 创业板指 本次未更新，沿用旧数据
+[2027-01-01 17:39:03] [ok] 医药ETF 更新自东财源，共2914行，最新 2026-12-31
+[2027-01-01 17:39:04] [ok] 医疗ETF 更新自东财源，共1832行，最新 2026-12-31
+[2027-01-01 17:39:13] [ok] 基因测序板块 更新自东财源，共2916行，最新 2026-12-31
+[2027-01-01 17:39:13] 数据更新完成: 7/7 成功
